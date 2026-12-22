@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default language: Indonesian. Every non-English locale falls back to this file. -->
+<resources>
+    <string name="app_name">Menara Gorengan</string>
+    <string name="tap_to_start">Ketuk untuk mulai</string>
+    <string name="best_score">Terbaik: %1$d</string>
+    <string name="coins">%1$d koin</string>
+    <string name="shop">Toko</string>
+    <string name="settings">Pengaturan</string>
+    <string name="daily_reward">Hadiah harian: +%1$d koin</string>
+    <string name="daily_reward_claimed">+%1$d koin! Datang lagi besok.</string>
+    <string name="perfect">Pas!</string>
+    <string name="combo">Kombo x%1$d</string>
+    <string name="paused">Jeda</string>
+    <string name="resume">Lanjut main</string>
+    <string name="home">Beranda</string>
+    <string name="game_over">Yah, jatuh!</string>
+    <string name="score">Skor</string>
+    <string name="new_best">Rekor baru!</string>
+    <string name="coins_earned">+%1$d koin</string>
+    <string name="continue_ad">Lanjutkan (tonton iklan)</string>
+    <string name="double_coins_ad">Gandakan koin (tonton iklan)</string>
+    <string name="coins_doubled">Koin digandakan!</string>
+    <string name="retry">Main lagi</string>
+    <string name="back">Kembali</string>
+    <string name="tab_skins">Gorengan</string>
+    <string name="tab_plates">Piring</string>
+    <string name="equip">Pakai</string>
+    <string name="equipped">Dipakai</string>
+    <string name="buy">%1$d koin</string>
+    <string name="not_enough_coins">Koin belum cukup</string>
+    <string name="remove_ads">Hapus iklan</string>
+    <string name="remove_ads_desc">Tanpa iklan sela. Iklan berhadiah tetap bisa dipilih.</string>
+    <string name="remove_ads_buy">Beli %1$s</string>
+    <string name="remove_ads_owned">Iklan sudah dihapus. Terima kasih!</string>
+    <string name="remove_ads_unavailable">Belum tersedia</string>
+    <string name="sound">Suara</string>
+    <string name="vibration">Getar</string>
+    <string name="on">Nyala</string>
+    <string name="off">Mati</string>
+    <string name="restore_purchase">Pulihkan pembelian</string>
+    <string name="restore_done">Pembelian diperiksa</string>
+    <string name="privacy_policy">Kebijakan privasi</string>
+    <string name="ad_privacy">Pilihan privasi iklan</string>
+    <string name="version">Versi %1$s</string>
+    <string name="skin_tempe">Tempe</string>
+    <string name="skin_tahu">Tahu</string>
+    <string name="skin_bakwan">Bakwan</string>
+    <string name="skin_pisang">Pisang goreng</string>
+    <string name="skin_cireng">Cireng</string>
+    <string name="skin_risol">Risol</string>
+    <string name="plate_piring">Piring putih</string>
+    <string name="plate_daun">Daun pisang</string>
+    <string name="plate_rotan">Piring rotan</string>
+    <string name="plate_seng">Piring seng</string>
+</resources>
