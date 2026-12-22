@@ -19,11 +19,15 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import id.gorengantower.resources.Res
+import id.gorengantower.resources.lilita_one
+import org.jetbrains.compose.resources.Font
 
 @Composable
 fun GText(
@@ -33,8 +37,12 @@ fun GText(
     color: Color = Palette.ink,
     weight: FontWeight = FontWeight.Bold,
     align: TextAlign = TextAlign.Center,
+    font: FontFamily? = null,
 ) {
-    BasicText(text, modifier, style = TextStyle(color = color, fontSize = size, fontWeight = weight, textAlign = align))
+    BasicText(
+        text, modifier,
+        style = TextStyle(color = color, fontSize = size, fontWeight = weight, textAlign = align, fontFamily = font),
+    )
 }
 
 /** A chunky button with a darker "lip" that presses down. */
@@ -118,3 +126,7 @@ fun PauseButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
         }
     }
 }
+
+/** Chunky display font for the game title (Lilita One, SIL OFL 1.1). */
+@Composable
+fun titleFont(): FontFamily = FontFamily(Font(Res.font.lilita_one))

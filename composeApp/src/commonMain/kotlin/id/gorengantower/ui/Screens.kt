@@ -37,7 +37,7 @@ fun HomeScreen(c: AppController) {
                 CoinBadge(c.store.coins.toString())
             }
             Spacer(Modifier.height(36.dp))
-            GText(stringResource(Res.string.app_name), size = 44.sp, weight = FontWeight.Black, color = Palette.sambal)
+            GText(stringResource(Res.string.app_name), size = 52.sp, weight = FontWeight.Normal, color = Palette.sambal, font = titleFont())
             Spacer(Modifier.height(6.dp))
             GText(stringResource(Res.string.best_score, c.store.bestScore), size = 20.sp, color = Palette.inkSoft)
             Spacer(Modifier.height(28.dp))
