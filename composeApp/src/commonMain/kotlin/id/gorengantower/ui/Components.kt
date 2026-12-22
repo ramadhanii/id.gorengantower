@@ -58,17 +58,18 @@ fun ChunkyButton(
             .heightIn(min = 56.dp)
             .clip(shape)
             .background(if (enabled) lip else Color(0xFFB9A58C))
-            .clickable(source, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+            .clickable(source, indication = null, enabled = enabled, role = Role.Button, onClick = onClick),
+        propagateMinConstraints = true,
     ) {
         Box(
             Modifier
-                .matchParentSize()
                 .padding(top = drop, bottom = 6.dp - drop)
                 .clip(shape)
-                .background(if (enabled) color else Color(0xFFD8C8B0)),
+                .background(if (enabled) color else Color(0xFFD8C8B0))
+                .padding(horizontal = 18.dp, vertical = 12.dp),
             contentAlignment = Alignment.Center,
         ) {
-            GText(text, Modifier.padding(horizontal = 18.dp), size = textSize, color = if (enabled) textColor else Palette.inkSoft)
+            GText(text, size = textSize, color = if (enabled) textColor else Palette.inkSoft)
         }
     }
 }

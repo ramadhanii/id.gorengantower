@@ -21,7 +21,7 @@ object GameRenderer {
         val scale = size.width / T.FIELD_WIDTH
         val pieceH = T.PIECE_HEIGHT * scale
         // Screen y of the plate's top surface when the camera is at 0.
-        val baseY = size.height * 0.80f
+        val baseY = size.height * 0.76f
         val cam = engine.cameraY
 
         fun screenTop(worldY: Float) = baseY - (worldY - cam) * scale - pieceH

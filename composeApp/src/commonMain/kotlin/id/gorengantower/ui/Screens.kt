@@ -19,44 +19,40 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun HomeScreen(c: AppController) {
-    Column(
-        Modifier.fillMaxSize().safeDrawingPadding().padding(20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            CoinBadge(c.store.coins.toString())
-        }
-        Spacer(Modifier.height(36.dp))
-        GText(stringResource(Res.string.app_name), size = 44.sp, weight = FontWeight.Black, color = Palette.sambal)
-        Spacer(Modifier.height(6.dp))
-        GText(stringResource(Res.string.best_score, c.store.bestScore), size = 20.sp, color = Palette.inkSoft)
-        Spacer(Modifier.height(28.dp))
-        val pulse by rememberInfiniteTransition().animateFloat(
-            0.94f, 1.06f, infiniteRepeatable(tween(700), RepeatMode.Reverse),
-        )
-        GText(stringResource(Res.string.tap_to_start), Modifier.scale(pulse), size = 24.sp, color = Palette.ink)
-
-        Spacer(Modifier.weight(1f))
-        if (c.dailyAvailable) {
-            ChunkyButton(
-                stringResource(Res.string.daily_reward, GameTuning.DAILY_REWARD_COINS),
-                onClick = c::claimDaily,
-                color = Palette.gold, lip = Palette.goldDark, textColor = Palette.ink,
-                modifier = Modifier.fillMaxWidth(),
+    Box(Modifier.fillMaxSize().safeDrawingPadding().padding(20.dp)) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                when {
+                    c.dailyAvailable -> ChunkyButton(
+                        stringResource(Res.string.daily_reward, GameTuning.DAILY_REWARD_COINS),
+                        onClick = c::claimDaily,
+                        color = Palette.gold, lip = Palette.goldDark, textColor = Palette.ink, textSize = 15.sp,
+                    )
+                    c.dailyJustClaimed > 0 -> GText(
+                        stringResource(Res.string.daily_reward_claimed, c.dailyJustClaimed),
+                        size = 14.sp, color = Palette.inkSoft,
+                    )
+                }
+                Spacer(Modifier.weight(1f))
+                CoinBadge(c.store.coins.toString())
+            }
+            Spacer(Modifier.height(36.dp))
+            GText(stringResource(Res.string.app_name), size = 44.sp, weight = FontWeight.Black, color = Palette.sambal)
+            Spacer(Modifier.height(6.dp))
+            GText(stringResource(Res.string.best_score, c.store.bestScore), size = 20.sp, color = Palette.inkSoft)
+            Spacer(Modifier.height(28.dp))
+            val pulse by rememberInfiniteTransition().animateFloat(
+                0.94f, 1.06f, infiniteRepeatable(tween(700), RepeatMode.Reverse),
             )
-            Spacer(Modifier.height(12.dp))
-        } else if (c.dailyJustClaimed > 0) {
-            GText(stringResource(Res.string.daily_reward_claimed, c.dailyJustClaimed), color = Palette.ink)
-            Spacer(Modifier.height(12.dp))
+            GText(stringResource(Res.string.tap_to_start), Modifier.scale(pulse), size = 24.sp, color = Palette.ink)
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        // Sits on the table, below the plate.
+        Row(Modifier.fillMaxWidth().align(Alignment.BottomCenter), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ChunkyButton(stringResource(Res.string.shop), { c.open(Screen.SHOP) }, Modifier.weight(1f),
                 color = Palette.leaf, lip = Palette.leafDark)
             ChunkyButton(stringResource(Res.string.settings), { c.open(Screen.SETTINGS) }, Modifier.weight(1f),
-                color = Palette.inkSoft, lip = Palette.ink)
+                color = Palette.gold, lip = Palette.goldDark, textColor = Palette.ink)
         }
-        // Spacer keeps the plate visible below the buttons.
-        Spacer(Modifier.fillMaxHeight(0.22f))
     }
 }
 
