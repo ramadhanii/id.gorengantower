@@ -18,7 +18,10 @@ import id.gorengantower.game.GameTuning as T
 object GameRenderer {
 
     fun DrawScope.drawGame(engine: GameEngine, skin: Skin, plate: Plate, showCurrent: Boolean) {
-        val scale = size.width / T.FIELD_WIDTH
+        // The field keeps a portrait shape; on wide screens (tablets, landscape) it is centered.
+        val fieldW = minOf(size.width, size.height * 0.62f)
+        val scale = fieldW / T.FIELD_WIDTH
+        val offsetX = (size.width - fieldW) / 2f
         val pieceH = T.PIECE_HEIGHT * scale
         // Screen y of the plate's top surface when the camera is at 0.
         val baseY = size.height * 0.76f
@@ -37,7 +40,7 @@ object GameRenderer {
             drawRect(Color(0x22000000), Offset(0f, tableTop), Size(size.width, pieceH * 0.25f))
         }
         val plateW = (T.START_WIDTH + 22f) * scale
-        val plateX = (size.width - plateW) / 2f
+        val plateX = offsetX + (fieldW - plateW) / 2f
         val plateY = baseY + cam * scale
         if (plateY < size.height + pieceH) {
             drawRoundRect(plate.plateRim.argb(), Offset(plateX, plateY - pieceH * 0.05f), Size(plateW, pieceH * 0.95f), CornerRadius(pieceH))
@@ -48,7 +51,7 @@ object GameRenderer {
         for (b in engine.stack) {
             val top = screenTop(b.level * T.PIECE_HEIGHT)
             if (top > size.height || top + pieceH < 0f) continue
-            drawPiece(b.x * scale, top, b.width * scale, pieceH, skin, b.level)
+            drawPiece(offsetX + b.x * scale, top, b.width * scale, pieceH, skin, b.level)
         }
 
         // Perfect: a glow ring around the top piece.
@@ -58,7 +61,7 @@ object GameRenderer {
             val grow = (1f - t) * pieceH * 0.8f
             drawRoundRect(
                 Color.White.copy(alpha = t * 0.9f),
-                Offset(b.x * scale - grow, screenTop(b.level * T.PIECE_HEIGHT) - grow),
+                Offset(offsetX + b.x * scale - grow, screenTop(b.level * T.PIECE_HEIGHT) - grow),
                 Size(b.width * scale + grow * 2, pieceH + grow * 2),
                 CornerRadius(pieceH * 0.45f + grow),
                 style = Stroke(width = pieceH * 0.18f),
@@ -67,13 +70,13 @@ object GameRenderer {
 
         if (showCurrent) engine.current?.let { c ->
             val top = screenTop(c.level * T.PIECE_HEIGHT)
-            drawPiece(c.x * scale, top, c.width * scale, pieceH, skin, c.level)
+            drawPiece(offsetX + c.x * scale, top, c.width * scale, pieceH, skin, c.level)
         }
 
         for (o in engine.offcuts) {
             val top = screenTop(o.y)
             val w = o.width * scale
-            val left = o.x * scale
+            val left = offsetX + o.x * scale
             rotate(o.angle, pivot = Offset(left + w / 2f, top + pieceH / 2f)) {
                 drawPiece(left, top, w, pieceH, skin, 7)
             }
