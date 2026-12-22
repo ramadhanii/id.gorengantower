@@ -20,7 +20,11 @@ val keystoreProps = Properties().apply {
 
 android {
     namespace = "id.gorengantower"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
 
     defaultConfig {
         applicationId = "id.gorengantower"
@@ -28,6 +32,7 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0.0"
+        buildConfigField("String", "PRIVACY_POLICY_URL", "\"${prop("privacy.url", "https://YOUR-GITHUB-USERNAME.github.io/gorengan-tower/privacy.html")}\"")
     }
 
     signingConfigs {

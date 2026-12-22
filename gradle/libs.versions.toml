@@ -12,6 +12,7 @@ ump = "4.0.0"
 billing = "9.2.1"
 
 android-compileSdk = "37"
+android-compileSdkMinor = "2"
 android-targetSdk = "36"
 android-minSdk = "24"
 

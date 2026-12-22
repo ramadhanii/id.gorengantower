@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Default language: Indonesian. Every non-English locale falls back to this file. -->
 <resources>
-    <string name="app_name">Menara Gorengan</string>
+    <string name="app_name">Gorengan Tower</string>
     <string name="tap_to_start">Ketuk untuk mulai</string>
     <string name="best_score">Terbaik: %1$d</string>
     <string name="coins">%1$d koin</string>
