@@ -6,7 +6,7 @@ package id.gorengantower.game
  */
 object GameTuning {
     const val FIELD_WIDTH = 100f
-    const val PIECE_HEIGHT = 12f
+    const val PIECE_HEIGHT = 16f
     const val START_WIDTH = 62f
 
     /** Horizontal slide speed in world units per second. */
@@ -34,7 +34,7 @@ object GameTuning {
     const val MAX_DT = 1f / 30f
 
     /** How many stacked levels stay visible below the moving piece before the camera scrolls. */
-    const val CAMERA_LEAD_LEVELS = 7
+    const val CAMERA_LEAD_LEVELS = 5
     const val CAMERA_LERP_PER_SECOND = 6f
 
     // ---- Economy ----

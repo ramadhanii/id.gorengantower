@@ -105,7 +105,7 @@ object GameRenderer {
     private fun DrawScope.drawSteam(x: Float, top: Float, w: Float, h: Float, time: Float) {
         for (k in 0..2) {
             val phase = (time * 0.45f + k / 3f) % 1f
-            val alpha = sin(phase * PI.toFloat()) * 0.38f
+            val alpha = sin(phase * PI.toFloat()) * 0.5f
             val cx = x + w * (0.3f + 0.2f * k)
             val baseY = top - h * 0.15f - phase * h * 2.2f
             val len = h * 1.3f
@@ -116,7 +116,8 @@ object GameRenderer {
                 val py = baseY - t * len
                 if (j == 0) path.moveTo(px, py) else path.lineTo(px, py)
             }
-            drawPath(path, Color.White.copy(alpha = alpha), style = Stroke(width = h * 0.11f, cap = StrokeCap.Round))
+            drawPath(path, Color.White.copy(alpha = alpha * 0.25f), style = Stroke(width = h * 0.4f, cap = StrokeCap.Round)) // soft halo
+            drawPath(path, Color.White.copy(alpha = alpha), style = Stroke(width = h * 0.2f, cap = StrokeCap.Round))
         }
     }
 
@@ -166,15 +167,27 @@ object GameRenderer {
 
     /** A rounded slab with a bumpy, fried-batter outline. */
     private fun batterPath(x: Float, y: Float, w: Float, h: Float, lk: Look, seed: Int): Path {
+        // Sample a rounded rectangle's outline (straight edges + quarter-circle corners) with outward normals.
         val r = minOf(h * 0.5f, w / 2f)
         val pts = ArrayList<Offset>()
         val nrm = ArrayList<Offset>()
-        val flat = (w - 2 * r).coerceAtLeast(0f)
-        val n = maxOf(1, (flat / (h * lk.bump)).toInt())
-        for (i in 0..n) { pts += Offset(x + r + flat * i / n, y); nrm += Offset(0f, -1f) }           // top
-        for (k in 1..4) { val a = -PI / 2 + PI * k / 5; pts += Offset(x + w - r + r * cos(a).toFloat(), y + h / 2 + h / 2 * sin(a).toFloat()); nrm += Offset(cos(a).toFloat(), sin(a).toFloat()) }
-        for (i in n downTo 0) { pts += Offset(x + r + flat * i / n, y + h); nrm += Offset(0f, 1f) }   // bottom
-        for (k in 1..4) { val a = PI / 2 + PI * k / 5; pts += Offset(x + r + r * cos(a).toFloat(), y + h / 2 + h / 2 * sin(a).toFloat()); nrm += Offset(cos(a).toFloat(), sin(a).toFloat()) }
+        val step = h * lk.bump
+        fun edge(x0: Float, y0: Float, x1: Float, y1: Float, n: Offset) {
+            val len = kotlin.math.hypot(x1 - x0, y1 - y0)
+            val k = maxOf(1, (len / step).toInt())
+            for (i in 0 until k) { pts += Offset(x0 + (x1 - x0) * i / k, y0 + (y1 - y0) * i / k); nrm += n }
+        }
+        fun corner(cx: Float, cy: Float, startAngle: Double) {
+            for (j in 0 until 3) {
+                val a = startAngle + PI / 2 * j / 3
+                val c = Offset(cos(a).toFloat(), sin(a).toFloat())
+                pts += Offset(cx + r * c.x, cy + r * c.y); nrm += c
+            }
+        }
+        edge(x + r, y, x + w - r, y, Offset(0f, -1f)); corner(x + w - r, y + r, -PI / 2)
+        edge(x + w, y + r, x + w, y + h - r, Offset(1f, 0f)); corner(x + w - r, y + h - r, 0.0)
+        edge(x + w - r, y + h, x + r, y + h, Offset(0f, 1f)); corner(x + r, y + h - r, PI / 2)
+        edge(x, y + h - r, x, y + r, Offset(-1f, 0f)); corner(x + r, y + r, PI)
         val amp = h * lk.rough
         val q = pts.mapIndexed { i, p -> val d = (hash(seed, i) - 0.35f) * amp; p + nrm[i] * d }
         fun mid(a: Offset, b: Offset) = Offset((a.x + b.x) / 2, (a.y + b.y) / 2)
