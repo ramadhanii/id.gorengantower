@@ -25,7 +25,7 @@ import id.gorengantower.game.GameTuning as T
 /** Pure drawing of the engine state. Called from a Canvas every frame. */
 object GameRenderer {
 
-    fun DrawScope.drawGame(engine: GameEngine, skin: Skin, plate: Plate, showCurrent: Boolean) {
+    fun DrawScope.drawGame(engine: GameEngine, skin: Skin, plate: Plate, showCurrent: Boolean, time: Float = 0f) {
         // The field keeps a portrait shape; on wide screens (tablets, landscape) it is centered.
         val fieldW = minOf(size.width, size.height * 0.62f)
         val scale = fieldW / T.FIELD_WIDTH
@@ -62,6 +62,16 @@ object GameRenderer {
             drawPiece(offsetX + b.x * scale, top, b.width * scale, pieceH, skin, b.level)
         }
 
+        // Garnish and steam on the top of the tower.
+        val topBlock = engine.top
+        val topY = screenTop(topBlock.level * T.PIECE_HEIGHT)
+        if (topY > -pieceH * 4 && topY < size.height) {
+            val tx = offsetX + topBlock.x * scale
+            val tw = topBlock.width * scale
+            drawSteam(tx, topY, tw, pieceH, time)
+            drawChili(tx, topY, tw, pieceH)
+        }
+
         // Perfect: a glow ring around the top piece.
         if (engine.perfectFlash > 0f) {
             val t = engine.perfectFlash / T.PERFECT_FLASH_SECONDS // 1 -> 0
@@ -89,6 +99,43 @@ object GameRenderer {
                 drawPiece(left, top, w, pieceH, skin, 7)
             }
         }
+    }
+
+    /** Three wisps of steam rising and fading in a loop. */
+    private fun DrawScope.drawSteam(x: Float, top: Float, w: Float, h: Float, time: Float) {
+        for (k in 0..2) {
+            val phase = (time * 0.45f + k / 3f) % 1f
+            val alpha = sin(phase * PI.toFloat()) * 0.38f
+            val cx = x + w * (0.3f + 0.2f * k)
+            val baseY = top - h * 0.15f - phase * h * 2.2f
+            val len = h * 1.3f
+            val path = Path()
+            for (j in 0..8) {
+                val t = j / 8f
+                val px = cx + sin(t * 2 * PI.toFloat() + time * 2.2f + k) * h * 0.16f
+                val py = baseY - t * len
+                if (j == 0) path.moveTo(px, py) else path.lineTo(px, py)
+            }
+            drawPath(path, Color.White.copy(alpha = alpha), style = Stroke(width = h * 0.11f, cap = StrokeCap.Round))
+        }
+    }
+
+    /** A cabe rawit lying on the top piece. */
+    private fun DrawScope.drawChili(x: Float, top: Float, w: Float, h: Float) {
+        val len = minOf(h * 1.5f, w * 0.55f)
+        if (len < h * 0.5f) return
+        val sx = x + w * 0.62f - len / 2f
+        val sy = top + h * 0.02f
+        val thick = len * 0.2f
+        fun pod(dy: Float) = Path().apply {
+            moveTo(sx, sy + dy)
+            quadraticTo(sx + len * 0.5f, sy + len * 0.18f + dy, sx + len, sy - len * 0.1f + dy)
+        }
+        drawPath(pod(thick * 0.25f), Color(0x33000000), style = Stroke(thick, cap = StrokeCap.Round))
+        drawPath(pod(0f), Color(0xFF3F9A36), style = Stroke(thick, cap = StrokeCap.Round))
+        drawPath(pod(-thick * 0.22f), Color(0x66FFFFFF), style = Stroke(thick * 0.25f, cap = StrokeCap.Round))
+        // Stem curling up from the thick end.
+        drawLine(Color(0xFF2A6B22), Offset(sx, sy), Offset(sx - thick * 0.6f, sy - thick * 0.9f), thick * 0.35f, cap = StrokeCap.Round)
     }
 
     private fun DrawScope.drawSun(plate: Plate, drift: Float) {
@@ -147,8 +194,10 @@ object GameRenderer {
     fun DrawScope.drawPiece(x: Float, y: Float, w: Float, h: Float, skin: Skin, seed: Int) {
         if (w <= 0f) return
         val lk = look(skin.texture)
-        val body = skin.body.argb()
+        // Each piece is fried a little more or less than its neighbours.
+        val fry = hash(seed, 999) - 0.5f
         val crust = skin.crust.argb()
+        val body = if (fry > 0f) lerp(skin.body.argb(), crust, fry * 0.45f) else lerp(skin.body.argb(), Color.White, -fry * 0.25f)
         val detail = skin.detail.argb()
         val path = batterPath(x, y, w, h, lk, seed)
 

@@ -51,7 +51,11 @@ class AppController(val services: Services) {
     val canDoubleCoins: Boolean
         get() = screen == Screen.GAME_OVER && !coinsDoubled && runCoins > 0 && services.ads.rewardedReady.value
 
+    /** Seconds since launch, for idle animations like steam. Read only while drawing a frame. */
+    var elapsed = 0f; private set
+
     fun onFrame(dtSeconds: Float) {
+        elapsed = (elapsed + dtSeconds) % 3600f
         when (screen) {
             Screen.HOME, Screen.GAME_OVER -> engine.step(dtSeconds)
             Screen.GAME -> if (!paused) { engine.step(dtSeconds); handleEvents() }

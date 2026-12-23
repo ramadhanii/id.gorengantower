@@ -51,6 +51,7 @@ fun App(controller: AppController) {
             drawGame(
                 controller.engine, controller.skin, controller.plate,
                 showCurrent = controller.screen == Screen.GAME,
+                time = controller.elapsed,
             )
         }
         when (controller.screen) {
