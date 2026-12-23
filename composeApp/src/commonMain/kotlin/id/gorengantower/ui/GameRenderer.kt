@@ -68,8 +68,10 @@ object GameRenderer {
         if (topY > -pieceH * 4 && topY < size.height) {
             val tx = offsetX + topBlock.x * scale
             val tw = topBlock.width * scale
-            drawSteam(tx, topY, tw, pieceH, time)
-            drawChili(tx, topY, tw, pieceH)
+            // Garnish size is fixed so it reads well however thin the pieces are.
+            val garnish = 14f * scale
+            drawSteam(tx, topY, tw, garnish, time)
+            drawChili(tx, topY, tw, garnish)
         }
 
         // Perfect: a glow ring around the top piece.
@@ -123,10 +125,10 @@ object GameRenderer {
 
     /** A cabe rawit lying on the top piece. */
     private fun DrawScope.drawChili(x: Float, top: Float, w: Float, h: Float) {
-        val len = minOf(h * 1.5f, w * 0.55f)
-        if (len < h * 0.5f) return
+        val len = minOf(h * 1.2f, w * 0.55f)
+        if (len < h * 0.4f) return
         val sx = x + w * 0.62f - len / 2f
-        val sy = top + h * 0.02f
+        val sy = top - len * 0.02f
         val thick = len * 0.2f
         fun pod(dy: Float) = Path().apply {
             moveTo(sx, sy + dy)
