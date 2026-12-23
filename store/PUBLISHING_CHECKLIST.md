@@ -7,7 +7,7 @@ Build commands need JDK 17+ and the Android SDK (`local.properties` → `sdk.dir
 - [ ] **Application ID**: currently `id.gorengantower` (`androidApp/build.gradle.kts` → `applicationId`).
   Once a build is uploaded to Play, this ID is permanent.
 
-## 1. Signing key (once; keep it safe)
+## 1. Signing key (once; keep it safe) — DONE 2026-12-23: gorengan-upload.jks + keystore.properties created; back them up!
 ```bash
 keytool -genkeypair -v -keystore gorengan-upload.jks -alias upload \
   -keyalg RSA -keysize 4096 -validity 10000
