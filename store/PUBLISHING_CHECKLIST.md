@@ -24,7 +24,7 @@ this is the *upload* key; Google holds the app signing key, and a lost upload ke
 
 ## 2. Host the privacy policy
 - [x] Developer name and contact email filled in `docs/index.html`.
-- [ ] Host it: GitHub repo → Settings → Pages → Deploy from branch `main`, folder `/docs` → https://ramadhanii.github.io/id.gorengantower/.
+- [x] Hosted: GitHub repo → Settings → Pages → Deploy from branch `main`, folder `/docs` → https://ramadhanii.github.io/id.gorengantower/.
 - [x] URL set in `gradle.properties` → `privacy.url`.
 
 ## 3. Play Console: create the app
