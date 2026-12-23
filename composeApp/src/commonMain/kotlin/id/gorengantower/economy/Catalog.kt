@@ -32,11 +32,11 @@ data class Plate(
 object Catalog {
     val skins = listOf(
         Skin("tempe", Res.string.skin_tempe, 0, 0xFFE9C46AL, 0xFFB5822EL, 0xFFF6E7B8L, Texture.DOTS),
-        Skin("tahu", Res.string.skin_tahu, 80, 0xFFF2B45AL, 0xFFC27A2CL, 0xFFFFE2A8L, Texture.SMOOTH),
-        Skin("bakwan", Res.string.skin_bakwan, 120, 0xFFD9A03FL, 0xFF9C6420L, 0xFF7FA34AL, Texture.STREAKS),
-        Skin("pisang", Res.string.skin_pisang, 160, 0xFFF0A93BL, 0xFFB86B1EL, 0xFFFFD27AL, Texture.STRIPES),
-        Skin("cireng", Res.string.skin_cireng, 220, 0xFFF5DEB0L, 0xFFD2A56AL, 0xFFFFF4DCL, Texture.BUBBLES),
-        Skin("risol", Res.string.skin_risol, 300, 0xFFE3A54FL, 0xFFA8692AL, 0xFFF3C98BL, Texture.SPECKLES),
+        Skin("tahu", Res.string.skin_tahu, 40, 0xFFF2B45AL, 0xFFC27A2CL, 0xFFFFE2A8L, Texture.SMOOTH),
+        Skin("bakwan", Res.string.skin_bakwan, 60, 0xFFD9A03FL, 0xFF9C6420L, 0xFF7FA34AL, Texture.STREAKS),
+        Skin("pisang", Res.string.skin_pisang, 80, 0xFFF0A93BL, 0xFFB86B1EL, 0xFFFFD27AL, Texture.STRIPES),
+        Skin("cireng", Res.string.skin_cireng, 110, 0xFFF5DEB0L, 0xFFD2A56AL, 0xFFFFF4DCL, Texture.BUBBLES),
+        Skin("risol", Res.string.skin_risol, 150, 0xFFE3A54FL, 0xFFA8692AL, 0xFFF3C98BL, Texture.SPECKLES),
     )
 
     val plates = listOf(
