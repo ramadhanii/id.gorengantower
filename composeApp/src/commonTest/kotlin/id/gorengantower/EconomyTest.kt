@@ -7,7 +7,7 @@ import kotlin.test.*
 class EconomyTest {
     @Test fun coinsFromScoreAndPerfects() {
         assertEquals(0, Economy.coinsForRun(0, 0))
-        assertEquals(15 + 16, Economy.coinsForRun(30, 8))
+        assertEquals(30 + 16, Economy.coinsForRun(30, 8))
     }
 
     @Test fun dailyRewardOncePerDay() {

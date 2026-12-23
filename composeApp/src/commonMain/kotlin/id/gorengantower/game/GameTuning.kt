@@ -39,7 +39,7 @@ object GameTuning {
 
     // ---- Economy ----
     /** Coins for a run = score / SCORE_PER_COIN + perfects * COINS_PER_PERFECT. */
-    const val SCORE_PER_COIN = 2
+    const val SCORE_PER_COIN = 1
     const val COINS_PER_PERFECT = 2
     const val DAILY_REWARD_COINS = 20
 
