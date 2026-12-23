@@ -6,7 +6,7 @@ Play limit: 500 characters per language. Keep the language tags exactly as writt
 ## 1.0.0 (versionCode 1)
 
 ```
-<id-ID>
+<id>
 Rilis pertama Gorengan Tower!
 • Ketuk untuk menjatuhkan gorengan dan susun setinggi mungkin
 • Jatuhkan pas di tengah untuk "Sempurna!" dan combo
@@ -14,7 +14,7 @@ Rilis pertama Gorengan Tower!
 • Hadiah koin harian
 • Lanjutkan sekali per permainan dengan menonton iklan
 • Hapus iklan sela dengan satu kali pembelian
-</id-ID>
+</id>
 <en-US>
 The first release of Gorengan Tower!
 • Tap to drop the fritters and stack them as high as you can
