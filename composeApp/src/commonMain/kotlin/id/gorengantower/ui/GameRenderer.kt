@@ -124,7 +124,7 @@ object GameRenderer {
     }
 
     /** A cabe rawit lying on the top piece. */
-    private fun DrawScope.drawChili(x: Float, top: Float, w: Float, h: Float) {
+    fun DrawScope.drawChili(x: Float, top: Float, w: Float, h: Float) {
         val len = minOf(h * 1.2f, w * 0.55f)
         if (len < h * 0.4f) return
         val sx = x + w * 0.62f - len / 2f
