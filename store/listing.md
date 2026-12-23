@@ -68,7 +68,7 @@ Gorengan Tower is a relaxing but addictive one-tap game. A fritter slides left a
 **Category:** Game → Casual
 **Tags (pick up to 5):** Casual, Stacking, Arcade, Single player, Offline
 **Contact email:** [CONTACT EMAIL] (required)
-**Privacy policy URL:** the hosted `store/privacy-policy/index.html`
+**Privacy policy URL:** https://ramadhanii.github.io/id.gorengantower/ (`docs/index.html`)
 
 ## Graphics you need to upload
 - App icon 512×512 PNG: `store/graphics/icon-512.png`

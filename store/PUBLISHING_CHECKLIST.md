@@ -23,9 +23,9 @@ Back up the `.jks` and passwords somewhere safe (password manager plus an offlin
 this is the *upload* key; Google holds the app signing key, and a lost upload key can be reset via Play support.
 
 ## 2. Host the privacy policy
-- [ ] Fill `[NAMA PENGEMBANG]/[DEVELOPER NAME]` and `[EMAIL KONTAK]/[CONTACT EMAIL]` in `store/privacy-policy/index.html`.
-- [ ] Host it (e.g. GitHub Pages: new public repo → add `index.html` → Settings → Pages).
-- [ ] Put the URL in `gradle.properties` → `privacy.url=...`
+- [x] Developer name and contact email filled in `docs/index.html`.
+- [ ] Host it: GitHub repo → Settings → Pages → Deploy from branch `main`, folder `/docs` → https://ramadhanii.github.io/id.gorengantower/.
+- [x] URL set in `gradle.properties` → `privacy.url`.
 
 ## 3. Play Console: create the app
 - [ ] Create app → name "Gorengan Tower", default language Indonesian, Game, Free.
